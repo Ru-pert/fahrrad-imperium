@@ -4,9 +4,13 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages: https://<user>.github.io/fahrrad-imperium/
+// ARTEFAKT=1: Build mit relativen Pfaden und ohne Service Worker (für Claude-Artefakt am Handy)
+declare const process: { env: Record<string, string | undefined> };
+const ARTEFAKT = process.env.ARTEFAKT === '1';
 export default defineConfig({
-  define: { __BUILD_ZEIT__: JSON.stringify(new Date().toISOString()) },
-  base: '/fahrrad-imperium/',
+  define: { __BUILD_ZEIT__: JSON.stringify(new Date().toISOString()), __ARTEFAKT__: JSON.stringify(ARTEFAKT) },
+  base: ARTEFAKT ? './' : '/fahrrad-imperium/',
+  build: ARTEFAKT ? { outDir: 'dist-artefakt' } : undefined,
   plugins: [
     react(),
     VitePWA({

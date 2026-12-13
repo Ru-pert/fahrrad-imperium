@@ -6,7 +6,7 @@ import './index.css';
 import { registerSW } from 'virtual:pwa-register';
 
 // Service Worker: neue Version sofort übernehmen und Seite einmal neu laden
-if (import.meta.env.PROD) {
+if (import.meta.env.PROD && !__ARTEFAKT__) {
   registerSW({
     immediate: true,
     onNeedRefresh() {
